@@ -4,7 +4,7 @@
   <img src="assets/sprout-logo.svg" alt="Sprout" height="44">
 </p>
 
-**👉 [View the live case study](https://YOUR-USERNAME.github.io/sprout-growth-case-study/)**
+**👉 [View the live case study](https://loying1005.github.io/sprout-growth-case-study/)**
 
 ![Case study preview](assets/preview.png)
 
