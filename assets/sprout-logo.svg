@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 56" width="196" height="56">
+  <g transform="translate(4,4)">
+    <path d="M24 46 V26" stroke="#1FA463" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M24 28 C24 14 14 6 2 6 C2 20 11 28 24 28 Z" fill="#1FA463"/>
+    <path d="M24 24 C24 10 34 2 46 2 C46 16 37 24 24 24 Z" fill="#6CC293"/>
+  </g>
+  <text x="60" y="40" font-family="DM Sans, Inter, sans-serif" font-weight="700" font-size="34" fill="#1FA463" letter-spacing="-0.5">Sprout</text>
+</svg>

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprout Growth Case Study — Lo-Ying (Mecole) Wu</title>
+<style>
+:root{
+  --green:#4CA771; --green-deep:#0F5132; --green-mid:#2E8B60;
+  --ink:#141B17; --muted:#4A5A50; --line:#E0EAE4;
+  --wash:#F2F8F5; --band:#D5E9DD; --white:#FFFFFF;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,'Noto Sans TC',sans-serif;
+  color:var(--ink); background:var(--white); line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased;}
+.nav{position:sticky; top:0; z-index:100; background:rgba(255,255,255,.94); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw); margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+.nav-brand{display:flex; align-items:center; gap:12px; min-width:0}
+.nav-brand img{height:26px; width:auto; display:block}
+.nav-brand span{font-weight:600; font-size:14px; color:var(--green-deep); white-space:nowrap}
+.nav-links{display:flex; gap:6px; flex-wrap:wrap}
+.nav-links a{font-size:14px; color:var(--muted); text-decoration:none; padding:7px 13px; border-radius:999px; font-weight:600; transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--wash); color:var(--green-deep)}
+@media(max-width:680px){ .nav-brand span{display:none} .nav-links a{padding:6px 10px; font-size:13px} }
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+.band-wash{background:var(--wash)}
+.band-white{background:var(--white)}
+
+/* cover */
+.cover{padding:76px 0 84px}
+.cover-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:52px; align-items:center}
+@media(max-width:820px){ .cover-grid{grid-template-columns:1fr; gap:34px} }
+.eyebrow{display:inline-block; font-size:13.5px; font-weight:700; color:var(--green-mid); background:var(--wash); border:1px solid var(--line); padding:6px 14px; border-radius:999px; margin-bottom:22px}
+.cover h1{font-size:48px; line-height:1.12; font-weight:800; color:var(--green-deep); letter-spacing:-.015em; margin-bottom:18px}
+@media(max-width:820px){ .cover h1{font-size:34px} }
+.cover .who{font-size:21px; font-weight:700; color:var(--ink); margin-bottom:6px}
+.cover .edu{font-size:16px; color:var(--muted); margin-bottom:22px}
+.skills{display:flex; flex-wrap:wrap; gap:9px}
+.skill{font-size:13.5px; font-weight:600; color:var(--green-deep); background:var(--white); border:1px solid var(--green); border-radius:999px; padding:8px 15px}
+.cover-photo{justify-self:center}
+.cover-photo img{width:100%; max-width:320px; border-radius:18px; display:block; box-shadow:0 18px 44px rgba(15,81,50,.16)}
+
+/* part divider - uses --band (mid green) */
+.divider{padding:74px 0; text-align:center}
+.band-mid{background:var(--band)}
+.divider .pnum{font-size:14px; font-weight:800; letter-spacing:.14em; color:var(--green-deep); text-transform:uppercase; margin-bottom:12px}
+.divider h2{font-size:40px; font-weight:800; color:var(--green-deep); letter-spacing:-.01em}
+@media(max-width:820px){ .divider h2{font-size:29px} }
+.divider p{max-width:640px; margin:16px auto 0; color:#274437; font-size:16.5px}
+
+/* intro strip */
+.intro-strip{padding:46px 0}
+.intro-strip .lead{font-size:17px; color:var(--muted)}
+
+/* ===== value cards (Part1) & collapsible blocks (Part2/3) share .card ===== */
+.cards{padding:20px 0 72px; display:grid; grid-template-columns:1fr 1fr; gap:20px}
+@media(max-width:760px){ .cards{grid-template-columns:1fr} }
+.card{background:var(--white); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:border-color .18s, box-shadow .18s}
+.card.open{border-color:var(--green); box-shadow:0 12px 30px rgba(15,81,50,.09)}
+.card-head{width:100%; text-align:left; cursor:pointer; background:none; border:none; padding:24px; display:flex; gap:16px; align-items:flex-start; font-family:inherit}
+.card-badge{flex:none; width:44px; height:44px; border-radius:12px; background:var(--wash); display:flex; align-items:center; justify-content:center}
+.card-badge svg{width:24px; height:24px; stroke:var(--green-mid); stroke-width:1.7; fill:none}
+.card-htext{flex:1; min-width:0}
+.card-value{display:block; font-size:13px; font-weight:800; letter-spacing:.03em; color:var(--green-mid); margin-bottom:7px}
+.card-title{display:block; font-size:19px; font-weight:800; color:var(--green-deep); line-height:1.32; margin-bottom:10px}
+.card-front{display:block; font-size:15px; color:var(--muted); line-height:1.62}
+.card-toggle{flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--green-mid); transition:transform .22s, background .18s; margin-top:2px}
+.card.open .card-toggle{transform:rotate(45deg); background:var(--wash)}
+.card-toggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+.card-body{max-height:0; overflow:hidden; transition:max-height .35s ease}
+.card-body-in{padding:2px 24px 24px 84px}
+@media(max-width:520px){ .card-body-in{padding:2px 20px 22px 20px} }
+.card-body-in .row{padding:12px 0; border-top:1px solid var(--line)}
+.card-body-in .row:first-child{border-top:none}
+.card-body-in .rlabel{font-size:13.5px; font-weight:800; color:var(--green-deep); margin-bottom:4px}
+.card-body-in .rtext{font-size:14.5px; color:var(--muted); line-height:1.64}
+.card-body-in .core{margin-top:14px; background:var(--wash); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink); line-height:1.62}
+
+/* ===== Part2/3 big numbered blocks (collapsible) ===== */
+.section-pad{padding:34px 0 60px}
+.xblock{border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:22px; background:var(--white)}
+.xblock.open{border-color:var(--green); box-shadow:0 12px 30px rgba(15,81,50,.08)}
+.xhead{width:100%; text-align:left; cursor:pointer; background:none; border:none; font-family:inherit; padding:26px 28px; display:flex; gap:18px; align-items:flex-start}
+.xnum{flex:none; font-size:22px; font-weight:800; color:var(--green); line-height:1.1; min-width:30px}
+.xhtext{flex:1; min-width:0}
+.xtitle{font-size:24px; font-weight:800; color:var(--green-deep); letter-spacing:-.01em; line-height:1.25; margin-bottom:8px}
+@media(max-width:680px){ .xtitle{font-size:20px} }
+.xpoint{font-size:15.5px; color:var(--ink); line-height:1.6}
+.xpoint b{color:var(--green-deep)}
+.xtoggle{flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--green-mid); transition:transform .22s, background .18s; margin-top:4px}
+.xblock.open .xtoggle{transform:rotate(45deg); background:var(--wash)}
+.xtoggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.xbody{max-height:0; overflow:hidden; transition:max-height .4s ease}
+.xbody-in{padding:4px 28px 28px}
+.xmore{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--green-mid); margin-top:14px}
+
+/* reveal-always featured strip inside a block head area */
+.reveal{margin:0 28px 24px; }
+
+/* mid-level label */
+.mid-label{font-size:16px; font-weight:800; color:var(--green-deep); margin:20px 0 8px}
+.mini-label{font-size:12.5px; font-weight:800; letter-spacing:.04em; color:var(--green-mid); text-transform:uppercase; margin-bottom:6px}
+
+p.body{font-size:15.5px; color:var(--muted); margin-bottom:12px; line-height:1.7}
+p.bodyink{font-size:15.5px; color:var(--ink); margin-bottom:12px; line-height:1.7}
+ul.clean{list-style:none; margin:8px 0 12px}
+ul.clean li{position:relative; padding-left:22px; margin-bottom:10px; font-size:15px; color:var(--ink); line-height:1.6}
+ul.clean li:before{content:''; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--green)}
+ul.clean li b{color:var(--green-deep)}
+.oneline{background:var(--wash); border-left:3px solid var(--green); border-radius:0 12px 12px 0; padding:16px 18px; font-size:15.5px; color:var(--ink); line-height:1.62}
+.oneline b{color:var(--green-deep)}
+
+.kv{width:100%; border-radius:16px; display:block; box-shadow:0 14px 34px rgba(15,81,50,.14)}
+
+.tbl-wrap{overflow-x:auto; margin:8px 0 6px; border:1px solid var(--line); border-radius:14px}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:440px}
+th,td{text-align:left; padding:13px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{background:var(--band); color:var(--green-deep); font-weight:800; font-size:13.5px}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.total td{background:var(--wash); font-weight:800; color:var(--green-deep)}
+.chk{color:var(--green-mid); font-weight:800}
+.warn{color:#B4690E; font-weight:800}
+
+.two{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px}
+@media(max-width:680px){ .two{grid-template-columns:1fr} }
+.tier{border:1px solid var(--line); border-radius:16px; padding:22px; background:var(--white)}
+.tier.gold{border-color:var(--green); box-shadow:0 10px 26px rgba(15,81,50,.08)}
+.tier .t-name{font-size:13px; font-weight:800; letter-spacing:.03em; color:var(--green-mid); margin-bottom:4px}
+.tier .t-price{font-size:27px; font-weight:800; color:var(--green-deep); margin-bottom:2px}
+.tier .t-cap{font-size:13px; color:var(--muted); margin-bottom:14px}
+.tier ul{list-style:none}
+.tier li{position:relative; padding-left:20px; font-size:14px; color:var(--ink); margin-bottom:8px; line-height:1.5}
+.tier li:before{content:'✓'; position:absolute; left:0; color:var(--green-mid); font-weight:800}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:10px 0}
+@media(max-width:680px){ .stats{grid-template-columns:1fr 1fr} }
+.stat{background:var(--wash); border-radius:14px; padding:20px 16px; text-align:center}
+.stat .n{font-size:27px; font-weight:800; color:var(--green-deep); line-height:1.1}
+.stat .l{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.35}
+
+.steps{margin:10px 0 4px}
+.step{position:relative; padding:0 0 22px 40px; border-left:2px solid var(--line)}
+.step:last-child{border-left-color:transparent; padding-bottom:0}
+.step .dot{position:absolute; left:-11px; top:0; width:22px; height:22px; border-radius:50%; background:var(--green); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.step .s-t{font-size:15.5px; font-weight:800; color:var(--green-deep); margin-bottom:3px}
+.step .s-d{font-size:14.5px; color:var(--muted); line-height:1.58}
+.step .s-tag{display:inline-block; font-size:11.5px; font-weight:800; color:var(--green-mid); background:var(--wash); padding:2px 9px; border-radius:999px; margin-left:8px; vertical-align:middle}
+
+.flow{max-width:640px; margin:12px auto 4px}
+.flow-node{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.flow-node.teal{border-color:var(--green); background:var(--wash)}
+.flow-node .fn-t{font-size:15px; font-weight:800; color:var(--green-deep)}
+.flow-node .fn-d{font-size:13.5px; color:var(--muted); margin-top:3px}
+.flow-node .fee{display:inline-block; margin-top:9px; background:#B4690E; color:#fff; font-size:11.5px; font-weight:800; padding:5px 11px; border-radius:999px}
+.flow-arrow{height:26px; display:flex; align-items:center; justify-content:center; color:var(--green-mid)}
+.flow-arrow svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+
+.mail{max-width:720px; margin:14px auto 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 14px 34px rgba(15,81,50,.10)}
+.mail-bar{background:var(--wash); border-bottom:1px solid var(--line); padding:13px 18px; font-size:13.5px; color:var(--muted)}
+.mail-bar .row2{margin-top:5px}
+.mail-bar b{color:var(--ink)}
+.mail-cover{width:100%; display:block}
+.mail-body{padding:24px 26px; font-size:15px; line-height:1.72; color:var(--ink)}
+.mail-body p{margin-bottom:13px}
+.mail-attach{display:inline-flex; align-items:center; gap:8px; background:var(--wash); border:1px solid var(--green); border-radius:10px; padding:11px 15px; font-size:14px; color:var(--green-deep); text-decoration:none; font-weight:700; margin:4px 0 6px}
+.mail-attach:hover{background:#E7F3EC}
+.mail-sign{margin-top:6px; font-size:14px; color:var(--muted); line-height:1.6}
+.mail-sign b{color:var(--green-deep)}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+@media(max-width:760px){ .grid2{grid-template-columns:1fr} }
+.pivot{border:1px solid var(--line); border-left:3px solid #B4690E; border-radius:0 12px 12px 0; padding:16px 18px; margin-bottom:14px; background:var(--white)}
+.pivot .pv-t{font-size:14.5px; font-weight:800; color:#B4690E; margin-bottom:5px}
+.pivot .pv-d{font-size:14.5px; color:var(--muted); line-height:1.62}
+
+.ref{font-size:13.5px; color:var(--muted); line-height:1.62; padding:12px 0; border-top:1px solid var(--line)}
+.ref:first-child{border-top:none}
+.ref b{color:var(--green-deep)}
+.ref a{color:var(--green-mid); word-break:break-all}
+.refcard{border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; background:var(--white)}
+.refcard .rc-n{font-size:16.5px; font-weight:800; color:var(--green-deep)}
+.refcard .rc-r{font-size:14px; color:var(--muted); margin-top:2px}
+.refcard .rc-c{font-size:14px; color:var(--ink); margin-top:8px}
+
+
+.edu-line{display:block; white-space:nowrap}
+#eventdoc p.body, #eventdoc ul.clean{padding-right:5ch}
+/* justified body text */
+p.body, p.bodyink, .lead, .lead2, .rtext, .card-front, .core, .xpoint, ul.clean li, .oneline, .mail-body p, .s-d, .pv-d, .fn-d, .meta .v, .take .v, .brief .bd, .task .tt, .ref{text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto}
+.cover-sub{font-size:18px; color:var(--muted); margin:-4px 0 22px; max-width:560px}
+.cover-sub b{color:var(--green-deep)}
+.ov{padding:64px 0 24px}
+.ov h2{font-size:30px; font-weight:800; color:var(--green-deep); letter-spacing:-.01em; margin-bottom:14px}
+.ov .lead2{font-size:16.5px; color:var(--ink); line-height:1.7; margin-bottom:18px}
+.meta{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 8px}
+@media(max-width:680px){ .meta{grid-template-columns:1fr} }
+.meta > div{border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.meta .k{font-size:12.5px; font-weight:800; letter-spacing:.05em; color:var(--green-mid); text-transform:uppercase; margin-bottom:4px}
+.meta .v{font-size:14.5px; color:var(--ink); line-height:1.55}
+.co{display:grid; grid-template-columns:1fr 1.6fr; gap:28px; align-items:start; border:1px solid var(--line); border-radius:18px; padding:28px; background:var(--white)}
+@media(max-width:760px){ .co{grid-template-columns:1fr} }
+.co img{width:180px; display:block; margin-bottom:12px}
+.co .fict{display:inline-block; font-size:12px; font-weight:800; color:#B4690E; background:#FFF4E5; border-radius:999px; padding:4px 11px}
+.brief{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px}
+@media(max-width:820px){ .brief{grid-template-columns:1fr} }
+.brief a{display:block; text-decoration:none; border:1px solid var(--line); border-radius:16px; padding:22px; background:var(--white); transition:border-color .15s, box-shadow .15s}
+.brief a:hover{border-color:var(--green); box-shadow:0 10px 26px rgba(15,81,50,.08)}
+.brief .bn{font-size:12.5px; font-weight:800; letter-spacing:.08em; color:var(--green-mid); margin-bottom:6px}
+.brief .bt{font-size:17px; font-weight:800; color:var(--green-deep); margin-bottom:8px; line-height:1.3}
+.brief .bd{font-size:14px; color:var(--muted); line-height:1.6}
+.task{display:flex; gap:14px; align-items:flex-start; background:var(--white); border:1px dashed var(--green); border-radius:14px; padding:18px 20px; max-width:900px; margin:26px auto 0; text-align:left}
+.task .ti{flex:none; font-size:12px; font-weight:800; letter-spacing:.06em; color:#fff; background:var(--green-mid); border-radius:8px; padding:5px 9px; margin-top:2px}
+.task .tt{font-size:15px; color:var(--ink); line-height:1.62}
+.task .tt b{color:var(--green-deep)}
+.take{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media(max-width:820px){ .take{grid-template-columns:1fr} }
+.take > div{background:var(--wash); border-radius:14px; padding:20px}
+.take .k{font-size:15.5px; font-weight:800; color:var(--green-deep); margin-bottom:6px}
+.take .v{font-size:14.5px; color:var(--muted); line-height:1.6}
+.footer{padding:48px 0 70px; text-align:center; color:var(--muted); font-size:14px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="nav-brand"><img src="assets/sprout-logo.svg" alt="Sprout"><span>Growth Operations Case Study</span></div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a><a href="#part1">Part 1</a><a href="#part2">Part 2</a><a href="#part3">Part 3</a>
+    </div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section id="cover" class="band-white">
+  <div class="wrap cover">
+    <div class="cover-grid">
+      <div>
+        <span class="eyebrow">Case Study · Growth Operations</span>
+        <h1>Growing an APAC Talent Platform</h1>
+        <p class="cover-sub">Event planning, revenue modeling &amp; a cross-border growth strategy for <b>Sprout</b>, a fictional talent platform.</p>
+        <div class="who">Lo-Ying (Mecole) Wu</div>
+        <div class="edu"><span class="edu-line">M.S. Applied Business Analytics, Boston University</span><span class="edu-line">MBA, National Taipei University</span></div>
+        <div class="skills">
+          <span class="skill">Market &amp; competitive analysis</span>
+          <span class="skill">Data-driven decision making</span>
+          <span class="skill">Structured problem-solving &amp; project execution</span>
+        </div>
+      </div>
+      <div class="cover-photo"><img src="assets/profile.jpg" alt="Lo-Ying (Mecole) Wu"></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" class="band-wash"><div class="wrap ov">
+  <h2>Project Overview</h2>
+  <p class="lead2">This case study began as a take-home assignment for a <b>Growth Operations</b> role at an APAC talent platform. The brief asked for three things: show how I live the company&rsquo;s values, plan a revenue-generating community event, and propose a growth plan that could drive a <b>US$1M+ business a year</b>. The company has been renamed <b>Sprout</b> here, and its figures are approximated.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">~NT$169K</div><div class="l">Net profit per event (base case)</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Sponsors needed to break even</div></div>
+    <div class="stat"><div class="n">US$1M/yr</div><div class="l">Stretch target for new EOR revenue</div></div>
+    <div class="stat"><div class="n">55&ndash;80%</div><div class="l">Hiring-cost savings for U.S. employers</div></div>
+  </div>
+  <div class="meta">
+    <div><div class="k">My role</div><div class="v">Sole author: research, strategy, financial model, copywriting, visual design</div></div>
+    <div><div class="k">Methods</div><div class="v">Market &amp; competitor research, funnel sizing, cost/revenue &amp; breakeven modeling, KPI design, phased roadmap with pivot triggers</div></div>
+    <div><div class="k">Deliverables</div><div class="v">Values-based self-intro, event plan, speaker invitation email, cross-border growth plan</div></div>
+  </div>
+</div></section>
+
+<!-- COMPANY -->
+<section id="company" class="band-white"><div class="wrap ov" style="padding-top:56px">
+  <h2>The Company: Sprout</h2>
+  <div class="co">
+    <div><img src="assets/sprout-logo.svg" alt="Sprout logo"><span class="fict">Fictional company</span></div>
+    <div>
+      <p class="bodyink" style="margin-bottom:10px">Sprout is an international talent platform headquartered in Taipei. Its mission is to connect talent in the AI era with opportunities around the world and help people find careers they love.</p>
+      <p class="body" style="margin-bottom:10px">Founded in 2016 as a free online résumé builder, Sprout has grown into a talent community of <b>~8M users, most of them outside Taiwan</b>, with teams in Vietnam and Indonesia. Job seekers use it for free. Employers pay for job postings, employer branding, AI candidate screening, headhunting, and <b>Employer of Record (EOR) &amp; payroll</b> services.</p>
+      <p class="body" style="margin-bottom:0">Sprout also runs community events: <b>Talent Connect</b> meetups for job seekers, <b>HR Room</b> networking for HR professionals, and an annual Career Festival with 100+ companies. It is an early-stage company that competes with local job banks on quality and with global networks on regional depth.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- BRIEF -->
+<section id="brief" class="band-white"><div class="wrap ov" style="padding-top:24px; padding-bottom:64px">
+  <h2>The Brief</h2>
+  <p class="lead2">As a business growth team member, the role owns Sprout&rsquo;s online and in-person events end to end and drives new business initiatives. The assignment had three parts:</p>
+  <div class="brief">
+    <a href="#part1"><div class="bn">PART 1</div><div class="bt">Self Introduction</div><div class="bd">Show, with real examples, how I&rsquo;ve demonstrated Sprout&rsquo;s four values and their core competencies.</div></a>
+    <a href="#part2"><div class="bn">PART 2</div><div class="bt">Event Planning &amp; Research</div><div class="bd">Design one Talent Connect or HR Room event that empowers the international talent community <i>and</i> brings in revenue. Then write a speaker invitation email.</div></a>
+    <a href="#part3"><div class="bn">PART 3</div><div class="bt">Business Growth Plan</div><div class="bd">Find the area where Sprout can take a quantum leap in growth, define how to measure success, and list the resources needed. The plan must be executable.</div></a>
+  </div>
+</div></section>
+
+<!-- PART 1 -->
+<section id="part1" class="band-mid"><div class="wrap divider">
+  <div class="pnum">Part 1</div><h2>Self Introduction</h2>
+  <p>Four company values, shown through one real experience: a 10-month ESG assurance &amp; consulting internship at Deloitte.</p>
+  <div class="task"><span class="ti">THE TASK</span><span class="tt">For each value and competency &mdash; <b>Think Big</b> (first-principles thinking), <b>Start Small</b> (lead through action), <b>Win Together</b> (collaborative communication), <b>Drive Impact</b> (pursuing great outcomes) &mdash; share a real example from past work.</span></div>
+</div></section>
+
+<section class="band-white"><div class="wrap intro-strip">
+  <p class="lead">During a 10-month internship in sustainability (ESG) assurance and consulting, I handled 7 companies' assurance reviews, 2 writing reviews, and 2 partial report-writing pieces.</p>
+  <p class="lead" style="margin-top:14px">The four stories below each map to one of Sprout's values &mdash; <strong>tap a card to open the details.</strong></p>
+</div></section>
+
+<section class="band-white"><div class="wrap cards">
+
+  <div class="card">
+    <button class="card-head" onclick="tc(this)">
+      <span class="card-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>
+      <span class="card-htext">
+        <span class="card-value">THINK BIG · First-Principles Thinking</span>
+        <span class="card-title">Quality shouldn't depend on which reviewer you get</span>
+        <span class="card-front">Assurance has objective standards, yet quality shifts between senior and junior reviewers. I asked a bigger question: how do we make quality no longer depend on one person's experience?</span>
+      </span>
+      <span class="card-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="card-body"><div class="card-body-in">
+      <div class="row"><div class="rlabel">The contradiction I saw</div><div class="rtext">Assurance checks a company's disclosures line by line against the standards it follows (GRI, SASB, TCFD, SDGs, IFRS S1/S2). In theory it should follow one objective SOP &mdash; but people understand the rules to different degrees, so the same process gives different quality depending on who does it.</div></div>
+      <div class="row"><div class="rlabel">The assumption I challenged</div><div class="rtext">The industry treats this gap as normal &mdash; "just let the experienced people handle it." But if something affects a company's credibility to society and investors, and it already has an objective basis in the standards, why should its quality rest on something so personal and unstable?</div></div>
+      <div class="row"><div class="rlabel">Back to first principles</div><div class="rtext">The gap between senior and junior isn't about the standards (those are public) &mdash; it's the tacit knowledge of how to understand and apply them. So the real problem isn't "was this report checked well?" but "how do we turn that tacit understanding into an explicit standard a newcomer can learn &mdash; so quality becomes consistent and repeatable?"</div></div>
+      <div class="core">Thinking big, to me, isn't doing the task well &mdash; it's first asking what the task is really for, and why its quality shouldn't depend on any one person.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <button class="card-head" onclick="tc(this)">
+      <span class="card-badge"><svg viewBox="0 0 24 24"><path d="M12 20V8M12 8l-4 4M12 8l4 4"/><path d="M5 20h14"/></svg></span>
+      <span class="card-htext">
+        <span class="card-value">START SMALL · Lead through Action</span>
+        <span class="card-title">I turned expert know-how into a quick-start guide</span>
+        <span class="card-front">Believing quality shouldn't depend on one person, I didn't stop at the idea &mdash; I built a Sustainability Report Assurance Quick Guide a newcomer could pick up fast.</span>
+      </span>
+      <span class="card-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="card-body"><div class="card-body-in">
+      <div class="row"><div class="rlabel">What I did</div><div class="rtext">I combined three things into one guide: (1) the GRI Chinese-English reference file; (2) past training materials on common frameworks (TCFD, GRI, TNFD, CDP, SDGs, IFRS S1/S2); and (3) the recurring issues we ran into during real assurance work &mdash; the part that put "what only experienced people know" into words a newcomer could understand.</div></div>
+      <div class="row"><div class="rlabel">Result</div><div class="rtext">New interns could quickly grasp the work and the knowledge they needed. Learning time dropped by about 30%, and 6 interns said the guide was clear and made it easier to get started.</div></div>
+      <div class="core">I didn't want to be the one person who checks well &mdash; I wanted good quality to be copyable to anyone. This guide was the first concrete step toward that.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <button class="card-head" onclick="tc(this)">
+      <span class="card-badge"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5"/><path d="M15 19c0-2 .6-3.4 2-4"/></svg></span>
+      <span class="card-htext">
+        <span class="card-value">WIN TOGETHER · Collaborative Communication</span>
+        <span class="card-title">A 3-person team delivered a 7-day report in 5 days</span>
+        <span class="card-front">In peak season our assurance team crossed over to help with report writing. The key wasn't working in silos &mdash; it was breaking down team and rank: I passed writing know-how up to my managers, and we covered for each other as we went.</span>
+      </span>
+      <span class="card-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="card-body"><div class="card-body-in">
+      <div class="row"><div class="rlabel">The challenge</div><div class="rtext">Our team normally did assurance, not writing. When writing demand spiked, we supported the consulting team. A report normally takes ~7 working days &mdash; we had to finish writing plus content review in 5 days, on top of our other work.</div></div>
+      <div class="row"><div class="rlabel">Knowledge flowing upward</div><div class="rtext">Because I had writing experience, I passed it up to my managers &mdash; e.g. the corporate-governance section's data comes from the Market Observation Post System (MOPS), where to find data for each section, and how to meet GRI at the same time. A relatively junior person enabling the managers was the most special part.</div></div>
+      <div class="row"><div class="rlabel">Flexible division, covering for each other</div><div class="rtext">We split work by each person's familiarity with different sections &mdash; finished 80% first, then dynamically shared the last 20% based on everyone's progress.</div></div>
+      <div class="row"><div class="rlabel">Result</div><div class="rtext">We delivered on time and minimized the client's workload (they only needed to adjust that year's data). This report we completed together later went on to win a sustainability award.</div></div>
+      <div class="core">Good collaboration isn't everyone in their own silo &mdash; it's breaking down team and rank so knowledge and workload can flow and be shared.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <button class="card-head" onclick="tc(this)">
+      <span class="card-badge"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6"/><path d="M4 14v6h6"/></svg></span>
+      <span class="card-htext">
+        <span class="card-value">DRIVE IMPACT · Pursuing Great Outcomes</span>
+        <span class="card-title">Making high quality the norm, not a one-off</span>
+        <span class="card-front">In 10 months I completed 11 deliverables, cut time per task from a standard 3 days to 1.5, and kept quality high enough that my manager rarely changed anything before it reached the client.</span>
+      </span>
+      <span class="card-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="card-body"><div class="card-body-in">
+      <div class="row"><div class="rlabel">What the impact really is</div><div class="rtext">Every deliverable protects the quality of a company's public disclosures to society and investors. These aren't internal documents &mdash; they're the company's public credibility. So getting it right isn't optional; it's a responsibility.</div></div>
+      <div class="row"><div class="rlabel">Scaling high quality</div><div class="rtext">Doing it well once is easy; doing it well every time is hard. I completed 11 deliverables (7 assurance reviews + 2 writing reviews + 2 partial writing pieces, covering employee welfare, corporate governance, and more). As I got fluent, each task went from 3 days to 1.5 &mdash; double the speed.</div></div>
+      <div class="row"><div class="rlabel">Proof it was trusted</div><div class="rtext">After my manager's review there was rarely anything to change &mdash; most went straight to the client. My judgment had become reliable enough to be trusted.</div></div>
+      <div class="core">Driving impact isn't landing one impressive result &mdash; it's making "high quality, and trustworthy" the norm for every output.</div>
+    </div></div>
+  </div>
+
+</div></section>
+
+<!-- PART 2 -->
+<section id="part2" class="band-mid"><div class="wrap divider">
+  <div class="pnum">Part 2</div><h2>Go-To-Market Event Planning &amp; Research</h2>
+  <p>A Talent Connect event that helps people move into sustainability careers &mdash; empowering Sprout's international talent community and bringing in revenue.</p>
+  <div class="task"><span class="ti">THE TASK</span><span class="tt">Propose one Talent Connect or HR Room event covering: <b>topic &amp; justification, promotional description, speakers, target audience &amp; turnout, cost &amp; revenue model, path to breakeven, branding &amp; promotion</b>, and optional visuals.</span></div>
+</div></section>
+
+<section class="band-white">
+  <div class="wrap" style="padding-top:34px"><img class="kv" src="assets/green-career-kickstart.jpg" alt="Green Career Kickstart key visual"></div>
+  <div class="wrap section-pad">
+
+    <!-- ① -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">①</span><span class="xhtext">
+        <div class="xtitle">Compelling Event Topic &amp; Justification</div>
+        <div class="xpoint"><b>Green Career Kickstart (綠領起步)</b> &mdash; fills the missing piece in Sprout's "talent sustainability" strategy: one entry point connecting aspiring talent, employers, and learning resources.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="xbody"><div class="xbody-in">
+        <ul class="clean">
+          <li><b>The market need is real and urgent.</b> Taiwan's green-collar talent gap is nearly 230,000. Over 50% of these jobs have no experience requirement, and nearly 50% no major requirement &mdash; huge demand, very open to career-switchers and newcomers. (Ministry of Environment)</li>
+          <li><b>The pain point runs both ways.</b> Professionals want to move into sustainability but don't know how to start; employers struggle to find cross-field, work-ready people who understand both sustainability and a professional domain.</li>
+          <li><b>A gap in Sprout's strategy.</b> Sprout has "talent sustainability" branding, an ESG job section, and content &mdash; but no event connecting ESG job seekers with employers. This builds on assets Sprout already has.</li>
+          <li><b>An international dimension.</b> Frameworks like CBAM, IFRS S1/S2, and TCFD drive Taiwan's green-collar growth. The event helps people understand these global frameworks and see cross-border career paths &mdash; matching Sprout's international talent community.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- ② -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">②</span><span class="xhtext">
+        <div class="xtitle">Event Description</div>
+        <div class="xpoint"><b>Hook:</b> "Want to move from your current profession into sustainability &mdash; but don't know where to start?"</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="xbody"><div class="xbody-in">
+        <div class="oneline">
+          <p class="bodyink" style="margin-bottom:10px"><b>Want to move from your current profession into sustainability &mdash; but don't know where to start?</b></p>
+          <p class="body" style="margin-bottom:10px">In the race to net zero, Taiwan's green-collar talent gap is close to 230,000 &mdash; and over half of these jobs require no prior experience, with nearly half open to any major. The demand is real, and more welcoming to career-switchers and newcomers than ever. Yet few people can tell you how to actually get in.</p>
+          <p class="body" style="margin-bottom:10px">This evening, we've invited a hands-on expert, Alex Lin, who has spent years in sustainability careers and built one of Taiwan's largest communities of sustainability professionals. He'll show you what these professionals actually do day to day, what skills you need, and how to turn your existing expertise into your ticket into the field. And because sustainability is a global race for talent &mdash; from CBAM to IFRS &mdash; he'll also help you make sense of the international frameworks and the cross-border paths that come with them.</p>
+          <p class="body" style="margin-bottom:10px">You'll also get to meet, face to face, companies actively looking for sustainability talent &mdash; and connect with people just like you who want to make their mark in this field.</p>
+          <p class="bodyink" style="margin-bottom:0"><b>Whether you're switching careers or just starting out &mdash; this is your first step into the green-collar world!</b></p>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ③ -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">③</span><span class="xhtext">
+        <div class="xtitle">Proposed Speaker</div>
+        <div class="xpoint"><b>Alex Lin</b> &mdash; co-founder of GreenPath Collective (2,000+ members) &amp; producer of the Green Shift podcast (100+ episodes). Neutral, industry-wide, on-brand for Sprout.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="xbody"><div class="xbody-in">
+        <p class="body"><b>Background.</b> Co-founded GreenPath Collective, a community of 2,000+ sustainability professionals, and organized 20+ career/industry events. Independently produces Green Shift, 100+ episodes interviewing sustainability professionals across many fields.</p>
+        <div class="mid-label">Why he's the right fit</div>
+        <ul class="clean">
+          <li><b>Neutral, industry-wide view</b> &mdash; interviews real professionals, not for any single company; keeps the event credible.</li>
+          <li><b>Perfect topic match</b> &mdash; he runs a sustainability-career community himself.</li>
+          <li><b>Built-in reach</b> &mdash; his podcast and community bring their own audience and trust.</li>
+          <li><b>On-brand for Sprout</b> &mdash; Sprout runs a podcast too; both empower talent through content.</li>
+          <li><b>International perspective</b> &mdash; has interviewed people at multinationals or who studied abroad; firsthand insight into international careers and overseas study.</li>
+        </ul>
+        <p class="body"><b>Company reps (not speakers):</b> sustainability/HR reps from 4&ndash;6 sponsors, with name badges, joining the networking session (not leading recruitment).</p>
+      </div></div>
+    </div>
+
+    <!-- ④ turnout: REVEAL the funnel table -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">④</span><span class="xhtext">
+        <div class="xtitle">Target Audience &amp; Turnout</div>
+        <div class="xpoint">Different layers measure different things &mdash; exposure shows breadth, deep interaction shows depth.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="reveal">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Layer</th><th>People</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>In-person attendees</td><td class="num">80&ndash;120 (base 120)</td><td>The core group we engage deeply</td></tr>
+            <tr><td>Online sign-ups</td><td class="num">~300&ndash;400</td><td>Widens exposure &amp; lead pool</td></tr>
+            <tr><td>Total brand exposure</td><td class="num">~250</td><td>Breadth (logos / spotlight seen)</td></tr>
+            <tr><td>Actual deep interaction</td><td class="num">~30&ndash;50</td><td>Depth (may convert to hires)</td></tr>
+            <tr><td>Est. sign-ups to Sprout</td><td class="num">~100&ndash;150</td><td>Long-term talent-pool asset</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="xbody"><div class="xbody-in">
+        <div class="mid-label">Who comes</div>
+        <ul class="clean">
+          <li><b>Primary:</b> career-switchers with a professional background (finance, data, supply chain, compliance, engineering, marketing).</li>
+          <li><b>Secondary:</b> new graduates from sustainability/business majors, job-seeking young people.</li>
+          <li><b>Also welcome:</b> international talent in/coming to Taiwan wanting to enter sustainability in Taiwan or APAC.</li>
+        </ul>
+        <p class="body">Including staff, speaker, and company reps, total on-site headcount ~140&ndash;150. We cap in-person to keep interaction quality high; free online scales exposure and leads. Each layer serves a different goal &mdash; broad exposure and deep, convertible interaction both matter.</p>
+      </div></div>
+    </div>
+
+    <!-- ⑤ cost/revenue: REVEAL net profit -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">⑤</span><span class="xhtext">
+        <div class="xtitle">Cost &amp; Revenue Model</div>
+        <div class="xpoint">Base case (120 in-person + livestream): total revenue <b>NT$224,000</b>, total cost <b>~NT$54,600</b>.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="reveal">
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><div class="n">NT$224K</div><div class="l">Total revenue</div></div>
+          <div class="stat"><div class="n">~NT$54.6K</div><div class="l">Total cost</div></div>
+          <div class="stat" style="background:var(--green-deep)"><div class="n" style="color:#fff">~NT$169K</div><div class="l" style="color:#CDE7D8">Net profit / event</div></div>
+        </div>
+      </div>
+      <div class="xbody"><div class="xbody-in">
+        <div class="grid2">
+          <div><div class="mid-label">Cost</div>
+            <div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Est.</th></tr></thead><tbody>
+              <tr><td>Venue (Banqiao, 4h)</td><td class="num">NT$15,000</td></tr>
+              <tr><td>Speaker fee</td><td class="num">NT$10,000</td></tr>
+              <tr><td>Catering (120&times;80)</td><td class="num">NT$9,600</td></tr>
+              <tr><td>Materials</td><td class="num">NT$3,000</td></tr>
+              <tr><td>Livestream</td><td class="num">NT$5,000</td></tr>
+              <tr><td>Marketing</td><td class="num">NT$7,000</td></tr>
+              <tr><td>Buffer (~10%)</td><td class="num">NT$5,000</td></tr>
+              <tr class="total"><td>Total</td><td class="num">~NT$54,600</td></tr>
+            </tbody></table></div>
+          </div>
+          <div><div class="mid-label">Revenue</div>
+            <div class="tbl-wrap"><table><thead><tr><th>Source</th><th>Amount</th></tr></thead><tbody>
+              <tr><td>Gold &times;2 (40K)</td><td class="num">NT$80,000</td></tr>
+              <tr><td>Silver &times;4 (30K)</td><td class="num">NT$120,000</td></tr>
+              <tr><td>Registration 120&times;200</td><td class="num">NT$24,000</td></tr>
+              <tr><td>Online sign-up</td><td class="num">NT$0</td></tr>
+              <tr class="total"><td>Total</td><td class="num">NT$224,000</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+        <p class="body" style="margin-top:12px">Livestream cost is already included &mdash; online widens exposure &amp; leads at almost no extra cost.</p>
+        <div class="mid-label">Tiered sponsorship</div>
+        <div class="two">
+          <div class="tier gold"><div class="t-name">GOLD</div><div class="t-price">NT$40,000</div><div class="t-cap">max 2</div><ul><li>5-min company spotlight talk</li><li>Name-badge networking</li><li>Full attendee list (opt-in)</li><li>Logo on key visual</li></ul></div>
+          <div class="tier"><div class="t-name">SILVER</div><div class="t-price">NT$30,000</div><div class="t-cap">max 4</div><ul><li>Name-badge networking</li><li>Partial attendee list (opt-in)</li><li>Logo on key visual</li></ul></div>
+        </div>
+        <div class="mid-label">Sponsorship value &mdash; two honest layers</div>
+        <ul class="clean">
+          <li><b>Brand exposure (breadth):</b> ~250 people reached; ~NT$120/person at Silver.</li>
+          <li><b>Deep interaction (depth, core value):</b> ~30&ndash;50 face-to-face encounters that can convert to a hire.</li>
+        </ul>
+        <p class="body"><b>Pricing basis.</b> Silver 30K &divide; ~250 reach &asymp; NT$120/person exposure; each company talks in depth with ~20 candidates (~NT$1,500 Silver / ~NT$2,000 Gold) &mdash; far below headhunter or ad costs. Caps keep premium scarce and match capacity.</p>
+        <p class="body"><b>Non-cash value (Sprout):</b> at 20&ndash;30% conversion, each event adds ~100&ndash;150 precise candidates to Sprout's talent pool.</p>
+      </div></div>
+    </div>
+
+    <!-- ⑥ breakeven: REVEAL 4 stats -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">⑥</span><span class="xhtext">
+        <div class="xtitle">Strategy to Reach Breakeven or Profit</div>
+        <div class="xpoint">Just <b>2 Silver sponsors</b> cover all cost; a repeatable quarterly template.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="reveal">
+        <div class="stats">
+          <div class="stat"><div class="n">2</div><div class="l">Silver sponsors to break even</div></div>
+          <div class="stat"><div class="n">~NT$169K</div><div class="l">Net at base case</div></div>
+          <div class="stat"><div class="n">~250</div><div class="l">Exposure at ~zero online cost</div></div>
+          <div class="stat"><div class="n">Quarterly</div><div class="l">Repeatable, falling marginal cost</div></div>
+        </div>
+      </div>
+      <div class="xbody"><div class="xbody-in">
+        <div class="mid-label">Scale flexibility (three scenarios)</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Scenario</th><th>Sponsors</th><th>Scale</th><th>Venue</th></tr></thead><tbody>
+          <tr><td>Conservative</td><td>2 Silver</td><td>60&ndash;80 + online</td><td>Small room</td></tr>
+          <tr><td><b>Base (main)</b></td><td>2 Gold + 4 Silver</td><td>100&ndash;120 + online</td><td>Mid-size space</td></tr>
+          <tr><td>Optimistic</td><td>Over-subscribed</td><td>120 + expanded livestream</td><td>Mid + stronger stream</td></tr>
+        </tbody></table></div>
+        <ul class="clean" style="margin-top:12px">
+          <li><b>Order:</b> confirm sponsors first, then set the venue.</li>
+          <li><b>Risk control:</b> registration fees + online reach fill any gap.</li>
+          <li><b>Scalable:</b> run quarterly, or copy to other verticals (AI talent, cross-border e-commerce).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- ⑦ -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">⑦</span><span class="xhtext">
+        <div class="xtitle">Branding &amp; Promotion Plan</div>
+        <div class="xpoint"><b>Conversion loop:</b> every touchpoint leads to "log in to Sprout and build your ESG Profile" &mdash; one-off traffic becomes a long-term user asset.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="xbody"><div class="xbody-in">
+        <ul class="clean">
+          <li><b>Positioning:</b> under Sprout's "Talent Sustainability" brand, first in an ESG vertical series.</li>
+          <li><b>Sprout's channels:</b> ESG job-section banner, newsletter, social (FB/IG/LinkedIn).</li>
+          <li><b>Registration:</b> AccuPass low-friction sign-up &rarr; incentives to register on Sprout.</li>
+          <li><b>Partner reach:</b> GreenPath Collective (2,000+), Green Shift listeners, sustainability groups, university career centers.</li>
+          <li><b>Content marketing:</b> a "career starter pack" beforehand; highlights cut into a podcast episode after.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- ⑧ visuals: REVEAL poster -->
+    <div class="xblock">
+      <button class="xhead" onclick="tx(this)"><span class="xnum">⑧</span><span class="xhtext">
+        <div class="xtitle">Visuals / Cover Image Concept</div>
+        <div class="xpoint">Sprout green + warm cream, sprouting-seedling theme; one key visual across email, social &amp; on-site.</div>
+      </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="xbody"><div class="xbody-in">
+        <div class="grid2">
+          <ul class="clean">
+            <li><b>Direction:</b> Sprout green + warm cream, a sprouting-seedling theme = a fresh career start; clean poster style.</li>
+            <li><b>Keywords:</b> Green · Connect · Transition · Growth.</li>
+            <li><b>Consistency:</b> same key visual across email cover, social, on-site materials.</li>
+            <li><b>Sources:</b> Unsplash (free license) + Sprout logo.</li>
+          </ul>
+          <img class="kv" src="assets/green-career-kickstart.jpg" alt="Key visual" style="margin:0">
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PART 2.2 EMAIL -->
+<section class="band-mid"><div class="wrap divider" style="padding:56px 0 28px">
+  <div class="pnum">Part 2.2</div><h2>Speaker Invitation Email</h2>
+  <div class="task"><span class="ti">THE TASK</span><span class="tt">Write an invitation email to a speaker from the shortlist, with a <b>subject, cover image, and main content</b>. Open strong, keep it short, and use links and images well.</span></div>
+</div></section>
+<section class="band-white"><div class="wrap" style="padding:34px 0 56px">
+  <div class="mail">
+    <div class="mail-bar">
+      <div><b>To:</b> Alex Lin &lt;alex@greenpath.example&gt;</div>
+      <div class="row2"><b>Subject:</b> Invitation to speak at Sprout's Green Career Kickstart</div>
+    </div>
+    <img class="mail-cover" src="assets/green-career-kickstart.jpg" alt="Green Career Kickstart">
+    <div class="mail-body">
+      <p>Hi Alex,</p>
+      <p>I'm a long-time listener of Green Shift &mdash; you've made "being a sustainability professional" feel concrete and human, and that's exactly why I'm writing to you.</p>
+      <p>I'm Mecole, from Sprout's Growth Operations team. Taiwan's green-collar talent gap is nearing 230,000, with over half of these jobs open to those without prior experience and nearly half open to any major &mdash; yet few people can explain how to actually break into this field. We want to host an event to fill that gap, and we'd be honored to have you as our keynote speaker.</p>
+      <p>The event is called <b>Green Career Kickstart</b>, part of the Sprout Talent Connect series, for professional career-switchers and newcomers who want to move into sustainability. We'd love for you to share your industry-wide perspective: what sustainability professionals really do, the skills they need, and how someone can turn their existing expertise into a way in.</p>
+      <p>Your part would be a <b>50-minute keynote + a 25-minute audience Q&amp;A</b>. We'll take care of the venue, equipment, and visual design.</p>
+      <a class="mail-attach" href="#eventdoc">📎 The full event plan (schedule, time, location, speaker fee) is here</a>
+      <p>The event is planned for an evening in early November, in Banqiao, Taipei &mdash; the date is still flexible. If you're interested, please reply by <b>September 25</b> with a few times that work for you in early November, and we'll prioritize your schedule. We'd also be happy to set up a short call first.</p>
+      <p>Looking forward to hearing from you.</p>
+      <div class="mail-sign">Best regards,<br><b>Lo-Ying (Mecole) Wu</b><br>Growth Operations, Sprout</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EVENT PLAN DOC (collapsible, reveal summary) -->
+<section id="eventdoc" class="band-white"><div class="wrap section-pad" style="padding-top:8px">
+  <div class="xblock open">
+    <button class="xhead" onclick="tx(this)"><span class="xnum">📎</span><span class="xhtext">
+      <div class="xtitle">Event Plan Document</div>
+      <div class="xpoint"><b>Green Career Kickstart</b> · Sprout Talent Connect · early Nov evening · Banqiao · ~2.5 hrs · 80&ndash;120 attendees. Full details below.</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="xbody" style="max-height:none"><div class="xbody-in">
+      <div class="mid-label">About Sprout</div>
+      <p class="body">Sprout is an international talent platform connecting talent with opportunities worldwide. Talent Connect is our long-running community event series, where experienced people share their experience so talent can connect and grow together.</p>
+      <div class="mid-label">Event Purpose</div>
+      <p class="body">Taiwan's green-collar talent gap is close to 230,000, with over 50% open to those without prior experience and nearly 50% to any major (Ministry of Environment). Demand is huge and welcoming to career-switchers &mdash; yet there's little clear guidance on how to actually get in. This event fills that gap.</p>
+      <div class="mid-label">Event Details</div>
+      <div class="tbl-wrap"><table><tbody>
+        <tr><td style="width:150px;font-weight:700">Event name</td><td>Green Career Kickstart (綠領起步)</td></tr>
+        <tr><td style="font-weight:700">Series</td><td>Sprout Talent Connect</td></tr>
+        <tr><td style="font-weight:700">Planned time</td><td>An evening in early November (date flexible)</td></tr>
+        <tr><td style="font-weight:700">Length</td><td>About 2.5 hours</td></tr>
+        <tr><td style="font-weight:700">Location</td><td>Banqiao, Taipei (near MRT)</td></tr>
+        <tr><td style="font-weight:700">Audience</td><td>80&ndash;120 career-switchers &amp; newcomers into sustainability</td></tr>
+        <tr><td style="font-weight:700">Format</td><td>In-person (talk + Q&amp;A + networking) + livestream</td></tr>
+      </tbody></table></div>
+      <div class="mid-label">Run of Show</div>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div class="s-t">Check-in <span class="s-tag">15 min</span></div><div class="s-d">Registration, name-badge pickup</div></div>
+        <div class="step"><div class="dot">2</div><div class="s-t">Opening <span class="s-tag">5 min</span></div><div class="s-d">Host introduces the flow</div></div>
+        <div class="step"><div class="dot">3</div><div class="s-t">Keynote <span class="s-tag">50 min</span> <span class="s-tag" style="color:#fff;background:var(--green)">✅ You</span></div><div class="s-d">Speaker's main talk</div></div>
+        <div class="step"><div class="dot">4</div><div class="s-t">Speaker Q&amp;A <span class="s-tag">25 min</span> <span class="s-tag" style="color:#fff;background:var(--green)">✅ You</span></div><div class="s-d">Q&amp;A with the audience</div></div>
+        <div class="step"><div class="dot">5</div><div class="s-t">Break <span class="s-tag">10 min</span></div><div class="s-d">&mdash;</div></div>
+        <div class="step"><div class="dot">6</div><div class="s-t">Networking <span class="s-tag">40 min</span></div><div class="s-d">Attendees meet company reps &mdash; optional, no hosting</div></div>
+        <div class="step"><div class="dot">7</div><div class="s-t">Closing <span class="s-tag">5 min</span></div><div class="s-d">Thanks and next-step info</div></div>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <div class="mid-label">What We'd Need From You</div>
+          <ul class="clean"><li>~50-min keynote (direction open to discuss)</li><li>25-min audience Q&amp;A</li><li>~75 min stage time; welcome to stay for networking, no work needed</li></ul>
+          <div class="mid-label">Suggested directions (yours to decide)</div>
+          <ul class="clean"><li>What sustainability professionals do day to day</li><li>Key skills to enter the field</li><li>How to turn existing expertise into a way in</li></ul>
+        </div>
+        <div>
+          <div class="mid-label">Speaker Support</div>
+          <ul class="clean"><li><b>Speaker fee:</b> NT$10,000</li><li><b>Production:</b> we handle venue, equipment, slide/visual design.</li><li><b>Exposure:</b> promoted on Sprout's website, newsletter, social; you're a main highlight.</li></ul>
+          <div class="mid-label">Next Step</div>
+          <p class="body">Reply by <b>September 25</b> with a few times in early November; we'll prioritize your schedule. Happy to set up a short call.</p>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- PART 3 -->
+<section id="part3" class="band-mid"><div class="wrap divider">
+  <div class="pnum">Part 3</div><h2>Business Growth Planning &amp; Execution</h2>
+  <p>Sprout Bridge &mdash; turning Sprout's existing assets into a cross-border talent bridge for U.S. and global employers.</p>
+  <div class="task"><span class="ti">THE TASK</span><span class="tt">Based on research into the company, answer:<br><b>(1)</b> Which area could drive a quantum leap in business growth, and what plan would you build?<br><b>(2)</b> How would you measure success?<br><b>(3)</b> What resources would you need?<br>The bar for senior candidates: a plan that can drive <b>US$1M+ a year</b>.</span></div>
+</div></section>
+
+<section class="band-white"><div class="wrap section-pad">
+
+  <!-- Opening: revealed (not collapsed) -->
+  <div class="mini-label">Opening statement</div>
+  <p class="bodyink" style="font-size:16.5px">Sprout's biggest untapped asset is its <b style="color:var(--green-deep)">~8M users, most of them outside Taiwan</b>, plus a capability most people overlook but that Sprout has already built: <b style="color:var(--green-deep)">Employer of Record (EOR) and payroll services across Vietnam, Taiwan, and Indonesia</b>. Today these two assets run separately and wait passively for customers.</p>
+  <div class="oneline" style="margin:6px 0 30px"><b>Sprout Bridge</b> combines these existing assets, makes them proactive, and points them at a brand-new, high-value buyer: <b>U.S. and global employers who want cost-effective remote APAC talent but have no local entity there.</b></div>
+
+  <!-- Q1 -->
+  <div class="xblock">
+    <button class="xhead" onclick="tx(this)"><span class="xnum">Q1</span><span class="xhtext">
+      <div class="xtitle">Which area to improve, and how</div>
+      <div class="xpoint"><b>Key insight:</b> the U.S. visa barrier is a tailwind &mdash; when companies can't bring talent in, remote cross-border hiring becomes the only way. Sprout Bridge turns "visa barrier" into "remote hiring demand."</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="xbody"><div class="xbody-in">
+      <div class="mid-label">Why now is the best moment</div>
+      <div class="grid2">
+        <div class="tier"><div class="t-name">POINT A · DEMAND IS REAL &amp; GROWING</div><p class="body" style="font-size:14.5px;margin:0">Per Remote.com's 2025 report (3,600+ leaders), 60% of U.S. leaders find local hiring harder than a year ago; 73% expect most 2026 hires outside the U.S. Hiring a Vietnamese engineer saves 55&ndash;80% (US$120&ndash;180K/yr vs US$36&ndash;72K). Structural, not a blip.</p></div>
+        <div class="tier"><div class="t-name">POINT B · VISAS PUSH TALENT BACK TO ASIA</div><p class="body" style="font-size:14.5px;margin:0">A U.S. order (Sep 21, 2025) adds a US$100,000 surcharge on new H-1B applications from outside the U.S. A record 1.17M international students &mdash; but under half land a U.S. job after graduating. Many return home: exactly the talent to serve U.S. employers remotely.</p></div>
+      </div>
+      <div class="mid-label">The gap isn't capability &mdash; it's combination &amp; market</div>
+      <ul class="clean">
+        <li>All the parts exist (talent pool, AI matching, EOR, payroll) &mdash; but <b>sold separately, waiting passively</b>, not packaged.</li>
+        <li>Target customers are mainly "foreign companies entering Asia" &mdash; <b>not yet U.S. companies hiring Asian talent.</b></li>
+        <li>Profiles lack what U.S. employers want: <b>English ability, remote willingness, time zone, expected USD salary.</b></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <!-- Flow: revealed (not collapsed) -->
+  <div class="mini-label" style="margin-top:26px">The plan · how Sprout Bridge works</div>
+  <p class="body">The U.S. company only decides whether the talent is a fit. Sprout handles everything else &mdash; earning twice from one deal.</p>
+  <div class="flow">
+    <div class="flow-node"><div class="fn-t">U.S. company posts a talent need</div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="flow-node teal"><div class="fn-t">Sprout AI matches from the APAC talent pool</div><div class="fn-d">Filters for English-ready, remote-willing talent</div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="flow-node"><div class="fn-t">U.S. company interviews &amp; selects</div><div class="fee">Revenue 1 · one-time placement fee</div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="flow-node teal"><div class="fn-t">Talent works remotely from home country</div><div class="fn-d">Never enters the U.S. &mdash; no U.S. visa involved</div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="flow-node"><div class="fn-t">Sprout is legal employer via EOR</div><div class="fn-d">Handles payroll, tax, benefits, compliance</div><div class="fee">Revenue 2 · monthly EOR fee</div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="flow-node teal"><div class="fn-t">Recurring revenue keeps stacking</div><div class="fn-d">As long as the employee stays</div></div>
+  </div>
+
+  <!-- quantum leap + competitor collapsible -->
+  <div class="xblock" style="margin-top:26px">
+    <button class="xhead" onclick="tx(this)"><span class="xnum">✦</span><span class="xhtext">
+      <div class="xtitle">Why this is a quantum leap &amp; Sprout's moat</div>
+      <div class="xpoint">Two bites from one deal + recurring revenue + a brand-new high-value market. Sprout's moat vs Deel/Remote: <b>Asia-Pacific depth</b>.</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="xbody"><div class="xbody-in">
+      <ul class="clean">
+        <li><b>Two bites from one deal:</b> one-time placement fee first, then a recurring monthly EOR fee &mdash; revenue stacks.</li>
+        <li><b>Recurring revenue compounds:</b> every deal adds a permanent monthly fee, snowballing like a subscription.</li>
+        <li><b>Brand-new, high-value market:</b> from Asian buyers to U.S./global buyers &mdash; an order of magnitude bigger.</li>
+        <li><b>Price-gap arbitrage:</b> U.S. companies save 55&ndash;80%; even after the EOR fee they still save a lot.</li>
+        <li><b>Uses existing assets:</b> all parts exist; the plan recombines and re-aims them.</li>
+      </ul>
+      <div class="mid-label">Sprout vs. global EOR giants (Deel / Remote)</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Dimension</th><th>Deel</th><th>Remote</th><th>Sprout</th></tr></thead><tbody>
+        <tr><td style="font-weight:700">What it is</td><td>Global employment giant</td><td>Global EOR platform</td><td>APAC talent community + recruiting + EOR</td></tr>
+        <tr><td style="font-weight:700">Scale</td><td>~US$17.3B, 37K clients</td><td>Global EOR leader</td><td>Early-stage funding, ~8M users</td></tr>
+        <tr><td style="font-weight:700">Geography</td><td>150+ countries</td><td>Dozens of countries</td><td>Focused on Asia-Pacific (Vietnam / Taiwan / Indonesia)</td></tr>
+        <tr><td style="font-weight:700">Strength</td><td>Breadth + HR tools</td><td>Owned entities, compliance</td><td><b>Depth: APAC talent + community trust</b></td></tr>
+        <tr><td style="font-weight:700">Talent source</td><td>Sourcing tool (2026), no community</td><td>Doesn't source</td><td><b>10-year ready-made APAC pool</b></td></tr>
+      </tbody></table></div>
+      <div class="oneline" style="margin-top:14px">Deel &amp; Remote play <b>global breadth</b>; Sprout's moat is <b>Asia-Pacific depth</b> &mdash; a community built over ten years that money and tools can't quickly copy. Sprout owns the one bridge where it has an edge: <b>APAC talent &rarr; global employers.</b></div>
+    </div></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="xblock">
+    <button class="xhead" onclick="tx(this)"><span class="xnum">Q2</span><span class="xhtext">
+      <div class="xtitle">How to measure success</div>
+      <div class="xpoint"><b>North Star:</b> EOR seats under management. <b>Target:</b> ~100 seats &rarr; ~US$500K/yr (solid); ~200 seats &rarr; US$1M/yr (stretch).</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="reveal">
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="stat"><div class="n">~100 seats</div><div class="l">Solid target · ~US$500K/yr EOR revenue</div></div>
+        <div class="stat" style="background:var(--green-deep)"><div class="n" style="color:#fff">~200 seats</div><div class="l" style="color:#CDE7D8">Stretch · US$1M/yr EOR revenue</div></div>
+      </div>
+    </div>
+    <div class="xbody"><div class="xbody-in">
+      <div class="mid-label">Layered KPIs</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Layer</th><th>Metric</th><th>Why it matters</th></tr></thead><tbody>
+        <tr><td style="font-weight:700">Acquisition</td><td>Active U.S. accounts; cost per acquisition (CAC)</td><td>Validates demand &amp; efficiency</td></tr>
+        <tr><td style="font-weight:700">Conversion</td><td>Placements/quarter; pilot&rarr;paid rate</td><td>Efficiency of finding talent</td></tr>
+        <tr><td style="font-weight:700">Revenue quality</td><td>EOR seats; revenue/seat; net revenue retention (NRR)</td><td>Scale &amp; stickiness</td></tr>
+        <tr><td style="font-weight:700">Service health</td><td>Time-to-fill; renewal; retention</td><td>Whether it lasts</td></tr>
+      </tbody></table></div>
+      <div class="mid-label">Pricing basis (market rates, not undercutting)</div>
+      <p class="body">2026 Vietnam EOR runs ~US$199&ndash;599/person/month, median ~US$399 &mdash; minor for a U.S. employer, who still saves 55&ndash;80% vs a local hire. Sprout's edge is "APAC talent + EOR + reliable compliance" together, not lowest price.</p>
+      <div class="mid-label">Financial target (long-term, once scaled)</div>
+      <p class="body">At ~US$400/person/month, one seat earns ~US$4,800/yr; US$1M/yr needs ~200 seats at once. This builds step by step (see phases): ~3 seats to prove it, 50&ndash;100 by end of Phase 2, ~200 as it matures over ~18&ndash;24 months. Adding one-time placement fees gets there faster.</p>
+    </div></div>
+  </div>
+
+  <!-- Q3: reveal phases -->
+  <div class="xblock">
+    <button class="xhead" onclick="tx(this)"><span class="xnum">Q3</span><span class="xhtext">
+      <div class="xtitle">What resources are needed (executable)</div>
+      <div class="xpoint">Sprout already has most core assets &mdash; talent pool, EOR, AI matching. Only a small U.S. pod &amp; light product work needed. Phased plan below.</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="reveal">
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div class="s-t">Validate feasibility &amp; repeatability <span class="s-tag">0&ndash;6 mo</span></div><div class="s-d">Hand-picked Vietnam/Taiwan/Indonesia shortlists + EOR; cold-outreach to 15&ndash;25 U.S. startups/SMBs. <b>Pass:</b> &ge;15 paid pilots + &ge;3 EOR seats paying monthly. Minimal cost.</div></div>
+        <div class="step"><div class="dot">2</div><div class="s-t">Build the engine <span class="s-tag">6&ndash;12 mo</span></div><div class="s-d">Add remote/English filters, hire a 2&ndash;4 person U.S. pod, standardize. <b>Target:</b> 20&ndash;40 EOR seats.</div></div>
+        <div class="step"><div class="dot">3</div><div class="s-t">Scale up <span class="s-tag">12&ndash;24 mo</span></div><div class="s-d"><b>Solid:</b> ~100 seats, ~US$500K/yr. <b>Stretch:</b> ~200 seats, US$1M/yr (placement fees cross US$1M sooner).</div></div>
+        <div class="step"><div class="dot">★</div><div class="s-t">Throughout · Taiwan home market funds cash flow</div><div class="s-d">Upsell AI Screening + annual Career Festival for low-cost acquisition &mdash; steady profit funds the cross-border bet.</div></div>
+      </div>
+    </div>
+    <div class="xbody"><div class="xbody-in">
+      <div class="mid-label">Resource checklist</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Resource</th><th>Sprout's state</th></tr></thead><tbody>
+        <tr><td>Talent pool (APAC, tech)</td><td><span class="chk">✅</span> ~8M users, mostly overseas</td></tr>
+        <tr><td>EOR / payroll</td><td><span class="chk">✅</span> Covers VN, TW, ID</td></tr>
+        <tr><td>AI matching</td><td><span class="chk">✅</span> AI screening tool (recently launched)</td></tr>
+        <tr><td>Cross-border positioning</td><td><span class="chk">✅</span> "Connecting APAC talent"</td></tr>
+        <tr><td>U.S. market team</td><td><span class="warn">⚠️</span> Add 2&ndash;4 person pod</td></tr>
+        <tr><td>Product fields</td><td><span class="warn">⚠️</span> English/remote/USD filters (light)</td></tr>
+        <tr><td>U.S. acquisition channel</td><td><span class="warn">⚠️</span> Build startup/SMB reach</td></tr>
+      </tbody></table></div>
+      <div class="mid-label">Risk control (pivot triggers)</div>
+      <div class="pivot"><div class="pv-t">Trigger 1 · Acquisition cost</div><div class="pv-d">End of Phase 1: if it misses "&ge;15 pilots + &ge;3 seats," or U.S. CAC &gt; cross-border lifetime value (LTV) &rarr; pause U.S. push, pivot to intra-APAC cross-border (Taiwan/Japan hiring SEA talent &mdash; closer, cheaper, familiar).</div></div>
+      <div class="pivot"><div class="pv-t">Trigger 2 · Compliance burden</div><div class="pv-d">In Phase 2, if in-house EOR compliance cost/risk exceeds a manageable level &rarr; plug into a third-party EOR (Deel/Remote); Sprout focuses on matching, outsources compliance.</div></div>
+    </div></div>
+  </div>
+
+</div></section>
+
+
+<!-- TAKEAWAYS -->
+<section id="takeaways" class="band-mid"><div class="wrap divider" style="padding:56px 0 24px">
+  <div class="pnum">Wrap-up</div><h2>Key Takeaways</h2>
+</div></section>
+<section class="band-white"><div class="wrap" style="padding:34px 0 20px"><div class="take">
+  <div><div class="k">Build on existing assets</div><div class="v">Both proposals reuse what the company already has &mdash; its ESG job section, its talent pool, its EOR capability &mdash; and connect them into something new.</div></div>
+  <div><div class="k">Size it honestly</div><div class="v">The event funnel separates broad exposure from deep, convertible interaction. The growth plan builds from ~3 paying seats to ~200, instead of assuming scale on day one.</div></div>
+  <div><div class="k">Plan for being wrong</div><div class="v">Clear pass/fail gates and pivot triggers (CAC vs LTV, compliance cost) make the plan executable, not just ambitious.</div></div>
+</div></div></section>
+
+<!-- References (collapsible) -->
+<section class="band-white"><div class="wrap" style="padding:20px 0 40px">
+  <div class="xblock">
+    <button class="xhead" onclick="tx(this)"><span class="xnum" style="font-size:18px">§</span><span class="xhtext">
+      <div class="xtitle">References</div>
+      <div class="xpoint">9 industry sources cited across Part 2 &amp; Part 3 &mdash; tap to view.</div>
+    </span><span class="xtoggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="xbody"><div class="xbody-in">
+      <div class="ref"><b>[1]</b> Ministry of Environment &times; 104 Job Bank (2026). Green-Collar Talent Employment Trends Report, H1 2026. Via <a href="https://money.udn.com/money/story/10871/9606877">money.udn.com</a> &amp; <a href="https://csrone.com/news/10017">csrone.com/news/10017</a></div>
+      <div class="ref"><b>[2]</b> TCCC / Idea-Plan-Space &mdash; Banqiao venue rental references.</div>
+      <div class="ref"><b>[3]</b> Remote.com (2025) Global Workforce Report. 60% harder local hiring; 73% most 2026 hires outside U.S. <a href="https://remote.com">remote.com</a></div>
+      <div class="ref"><b>[4]</b> The White House (2025). Proclamation &mdash; US$100,000 H-1B surcharge (eff. Sep 21, 2025); USCIS Oct 20, 2025.</div>
+      <div class="ref"><b>[5]</b> IIE Open Doors &mdash; 1.17M international students, 2024/25. <a href="https://opendoorsdata.org">opendoorsdata.org</a></div>
+      <div class="ref"><b>[6]</b> EOR rates (2026) &mdash; Vietnam ~US$199&ndash;599/mo, median ~US$399. RemotePeople; Skuad.</div>
+      <div class="ref"><b>[7]</b> Vietnam vs U.S. engineer cost (55&ndash;80% savings). Second Talent.</div>
+      <div class="ref"><b>[8]</b> Deel data (2026) &mdash; ~US$17.3B, 37K clients, 1.5M workers, 150+ countries. RemotePeople.</div>
+      <div class="ref"><b>[9]</b> Remote.com &mdash; global EOR with owned entities. <a href="https://remote.com">remote.com</a></div>
+      <div class="ref" style="font-style:italic">Note: Sprout and the speaker persona (Alex Lin, GreenPath Collective, Green Shift podcast) are fictional. Sprout&rsquo;s company profile is modeled on a real APAC talent platform, with figures approximated from public information.</div>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">Lo-Ying (Mecole) Wu · Sprout Growth Operations Case Study · Sprout is a fictional company</div></div>
+
+<script>
+function tc(btn){var c=btn.closest('.card');var b=c.querySelector('.card-body');var o=c.classList.toggle('open');b.style.maxHeight=o?b.scrollHeight+'px':'0px';}
+function tx(btn){var c=btn.closest('.xblock');var b=c.querySelector('.xbody');var o=c.classList.toggle('open');b.style.maxHeight=o?b.scrollHeight+'px':'0px';}
+</script>
+</body>
+</html>
